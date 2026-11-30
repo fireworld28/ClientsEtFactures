@@ -8,7 +8,7 @@ public class Facture
 	private int numFactureOfClient;
 	private int montant;
 	private LocalDate datefacture;
-	private boolean reglementFacture = false;
+	private boolean reglementFacture;
 	
 	/**
 	 * constructeur de l'objet Facture
@@ -98,7 +98,7 @@ public class Facture
 	
     public void delete()
     {
-    	client.supprimer(this);
+    	client.remove(this);
     }
 	
 	/**

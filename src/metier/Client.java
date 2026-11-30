@@ -4,13 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Client
-{
+{	
+	private final static List<Client> tousLesClients = new ArrayList<>();
+	private final List<Facture> factures = new ArrayList<>();
+	private static int indexNumClient;
 	private int numclient; 
 	private String nom;
-	private static int indexNumClient;
 	private int numFactureOfClient;
-	private final List<Facture> factures = new ArrayList<>();
-	private final static List<Client> tousLesClients = new ArrayList<>();
+
 
 	/** 
 	 * Crée un client.
@@ -58,6 +59,21 @@ public class Client
 		factures.add(f);
 		return f;
 	}
+
+	/**
+	 * Créé une facture en précisant si elle est reglée.
+	 * @param montant Le montant de la facture.
+	 * @param reglée Vrai si la facture est reglée.
+	 * @return la facture créée.
+	 */
+	
+	public Facture createFacture(int montant, boolean reglee)
+	{
+		Facture f = createFacture(montant);
+		f.setReglee(reglee) ;
+		return f ;
+	}	
+	
 	
 	/**
 	 * Retourne une copie de la liste des factures du client. 
@@ -80,23 +96,11 @@ public class Client
 	{
 		int total = 0;
 		for (Facture f : factures) 
-			{total += f.getMontant();}
+			{
+				total += f.getMontant();
+			}
 		return total;
 	}
-
-	/**
-	 * Créé une facture en précisant si elle est reglée.
-	 * @param montant Le montant de la facture.
-	 * @param reglée Vrai si la facture est reglée.
-	 * @return la facture créée.
-	 */
-	
-	public Facture createFacture(int montant, boolean reglee)
-	{
-		Facture f = createFacture(montant);
-		f.setReglee(reglee) ;
-		return f ;
-	}	
 	
 	/**
 	 * Retourne la liste des factures reglées. 
