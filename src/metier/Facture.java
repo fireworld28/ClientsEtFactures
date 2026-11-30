@@ -23,7 +23,7 @@ public class Facture
 		LocalDate datefacture, boolean reglementFacture)
 	{
 		this.client = client;
-		this.numFactureOfClient = ++numFactureOfClient;
+		this.numFactureOfClient = numFactureOfClient;
 		this.montant = montant;
 		this.datefacture = datefacture;
 		this.reglementFacture = reglementFacture;

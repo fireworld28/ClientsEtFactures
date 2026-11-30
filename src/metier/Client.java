@@ -134,6 +134,7 @@ public class Client
 	
 	public void delete()
 	{
+		factures.clear();
 		TOUS_LES_CLIENTS.remove(this);
 	}
 
