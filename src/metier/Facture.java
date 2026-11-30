@@ -119,8 +119,6 @@ public class Facture
 	
 	public Facture copie()
 	{
-		Facture copie = new Facture(this.client, this.numFactureOfClient,
-			this.montant, this.datefacture, this.reglementFacture);
-		return copie ;	
+		return client.copier(this);
 	}
 }

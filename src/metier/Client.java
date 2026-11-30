@@ -55,6 +55,10 @@ public class Client
 	
 	public Facture createFacture(int montant)
 	{
+		if (montant <= 0)
+			{
+				throw new IllegalArgumentException("Le montant d'une facture ne peut pas être négatif.");
+			}
 		Facture f = new Facture(this, ++numFactureOfClient, montant);
 		factures.add(f);
 		return f;
@@ -69,6 +73,7 @@ public class Client
 	
 	public Facture createFacture(int montant, boolean reglee)
 	{
+		
 		Facture f = createFacture(montant);
 		f.setReglee(reglee) ;
 		return f ;
