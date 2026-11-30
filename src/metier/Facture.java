@@ -16,19 +16,20 @@ public class Facture
 	 * @param numFactureOfClient
 	 * @param montant
 	 * @param datefacture
-     * @param reglementFacture
+	 * @param reglementFacture
 	 */
 
-	public Facture(Client client, int numFactureOfClient, int montant, LocalDate datefacture, boolean reglementFacture)
+	public Facture(Client client, int numFactureOfClient, int montant,
+		LocalDate datefacture, boolean reglementFacture)
 	{
 		this.client = client;
 		this.numFactureOfClient = ++numFactureOfClient;
 		this.montant = montant;
 		this.datefacture = datefacture;
-        this.reglementFacture = reglementFacture;
+		this.reglementFacture = reglementFacture;
 	}
 
-    /**
+	/**
 	 * -surchargeur du constructeur qui met directement que la facture est non payée
 	 * -@param client
 	 * -@param numFactureOfClient
@@ -106,11 +107,10 @@ public class Facture
 	 * Supprime la facture
 	 */
 	
-    public void delete()
-    {
-		Facture.clear();
-    	client.supprimerFacture(this);
-    }
+	public void delete()
+	{
+		client.supprimerFacture(this);
+	}
 	
 	/**
 	 * Duplique la facture.
@@ -119,7 +119,7 @@ public class Facture
 	
 	public Facture copie()
 	{
-        Facture copie = new Facture(this.client, this.numFactureOfClient,
+		Facture copie = new Facture(this.client, this.numFactureOfClient,
 			this.montant, this.datefacture, this.reglementFacture);
 		return copie ;	
 	}

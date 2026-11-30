@@ -81,10 +81,8 @@ public class Client
 	 */
 
 	public List<Facture> getFactures()
-	{
-		List<Facture> copie = new ArrayList<>();
-		
-		return new ArrayList<>(factures); ;
+	{	
+		return new ArrayList<>(factures); 
 	}
 	
 	/**
