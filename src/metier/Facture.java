@@ -33,7 +33,7 @@ public class Facture
 	 * -@param client
 	 * -@param numFactureOfClient
 	 * -@param montant
-	 * -@param datefacture	 
+	 * -@param datefacture
 	 */
 	public Facture(Client client, int numFactureOfClient, int montant, LocalDate datefacture)
 	{
@@ -109,7 +109,7 @@ public class Facture
     public void delete()
     {
 		Facture.clear();
-    	TOUS_LES_CLIENTS.remove(this);
+    	client.supprimerFacture(this);
     }
 	
 	/**

@@ -138,4 +138,25 @@ public class Client
 	{
 		TOUS_LES_CLIENTS.remove(this);
 	}
+
+	/**
+	 * Supprime la facture du client.
+	 */
+
+	public void supprimerFacture(Facture f)
+	{
+		factures.remove(f);
+	}
+
+	/**
+	 * copie la facture du client.
+	 */
+
+	Facture copier(Facture exemple)
+	{
+		Facture f = new Facture(this, ++numFactureOfClient, exemple.getMontant(),
+			exemple.getDate(), exemple.estReglee());
+		factures.add(f);
+		return f;
+	}
 }
