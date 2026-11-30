@@ -92,6 +92,11 @@ public class Facture
 		return this.datefacture;
 	}
 
+	public void setReglee(boolean reglementFacture)
+	{
+		this.reglementFacture = reglementFacture;
+	}
+
 	/**
 	 * Supprime la facture
 	 */

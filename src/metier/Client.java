@@ -5,9 +5,9 @@ import java.util.List;
 
 public class Client
 {	
-	private final static List<Client> tousLesClients = new ArrayList<>();
-	private final List<Facture> factures = new ArrayList<>();
+	private final static List<Client> TOUS_LES_CLIENTS = new ArrayList<>();
 	private static int indexNumClient;
+	private final List<Facture> factures = new ArrayList<>();
 	private int numclient; 
 	private String nom;
 	private int numFactureOfClient;
@@ -22,7 +22,7 @@ public class Client
 	{
 		this.numclient = ++indexNumClient;
 		this.nom = nom;
-		tousLesClients.add(this);     		
+		TOUS_LES_CLIENTS.add(this);     		
 	}
 
 	/**
@@ -95,10 +95,10 @@ public class Client
 	public int sommeMontants()
 	{
 		int total = 0;
-		for (Facture f : factures) 
-			{
-				total += f.getMontant();
-			}
+		for (Facture f : factures)
+		{
+			total += f.getMontant();
+		}
 		return total;
 	}
 	
@@ -127,7 +127,7 @@ public class Client
 	 */
 	public static List<Client> tous()
 	{
-		return new ArrayList<>(tousLesClients);
+		return new ArrayList<>(TOUS_LES_CLIENTS);
 	}
 	
 	/**
@@ -136,6 +136,6 @@ public class Client
 	
 	public void delete()
 	{
-		tousLesClients.remove(this);
+		TOUS_LES_CLIENTS.remove(this);
 	}
 }
