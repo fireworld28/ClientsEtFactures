@@ -92,6 +92,11 @@ public class Facture
 		return this.datefacture;
 	}
 
+	
+	/**
+	 * Setteur pour le paramètre reglementFacture.
+	 */
+
 	public void setReglee(boolean reglementFacture)
 	{
 		this.reglementFacture = reglementFacture;
@@ -103,7 +108,8 @@ public class Facture
 	
     public void delete()
     {
-    	client.remove(this);
+		Facture.clear();
+    	TOUS_LES_CLIENTS.remove(this);
     }
 	
 	/**
@@ -113,7 +119,8 @@ public class Facture
 	
 	public Facture copie()
 	{
-        Facture copie = new Facture(this.client, this.numFactureOfClient, this.montant, this.datefacture, this.reglementFacture);
-		return copie ;
+        Facture copie = new Facture(this.client, this.numFactureOfClient,
+			this.montant, this.datefacture, this.reglementFacture);
+		return copie ;	
 	}
 }
